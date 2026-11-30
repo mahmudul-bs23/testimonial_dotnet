@@ -1,0 +1,108 @@
+@model TestimonialApp.ViewModels.TestimonialEditViewModel
+@using TestimonialApp.Models
+@{
+    ViewData["Title"] = $"Testimonial from {Model.SubmitterName}";
+    var item = new TestimonialApp.ViewModels.TestimonialListItemViewModel
+    {
+        Id = Model.Id, Status = Model.Status, ConsentToDisplay = Model.ConsentToDisplay, SubmitterName = Model.SubmitterName
+    };
+}
+
+<a href="/dashboard/testimonials" class="small text-decoration-none"><i class="bi bi-arrow-left"></i> All testimonials</a>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2 mb-4">
+    <h1 class="h3 mb-0">Testimonial #@Model.Id <partial name="_StatusBadge" model="Model.Status" /></h1>
+    <div class="d-flex gap-1">
+        <partial name="_ModerationButtons" model="item" />
+        <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal"><i class="bi bi-trash"></i> Delete</button>
+    </div>
+</div>
+
+@if (!Model.ConsentToDisplay)
+{
+    <div class="alert alert-warning"><i class="bi bi-eye-slash"></i> The submitter did <strong>not</strong> give consent to display this testimonial publicly, so it can't be published.</div>
+}
+
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="card p-4">
+            <h2 class="h5 mb-3">Edit</h2>
+            <form method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                <div class="mb-3">
+                    <label asp-for="Text" class="form-label"></label>
+                    <textarea asp-for="Text" class="form-control" rows="6"></textarea>
+                    <span asp-validation-for="Text" class="text-danger small"></span>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="SubmitterName" class="form-label"></label>
+                        <input asp-for="SubmitterName" class="form-control" />
+                        <span asp-validation-for="SubmitterName" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Rating" class="form-label"></label>
+                        <select asp-for="Rating" class="form-select">
+                            <option value="">No rating</option>
+                            @for (var i = 1; i <= 5; i++) { <option value="@i">@i ★</option> }
+                        </select>
+                        <span asp-validation-for="Rating" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="SubmitterRole" class="form-label"></label>
+                        <input asp-for="SubmitterRole" class="form-control" />
+                        <span asp-validation-for="SubmitterRole" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="SubmitterCompany" class="form-label"></label>
+                        <input asp-for="SubmitterCompany" class="form-control" />
+                        <span asp-validation-for="SubmitterCompany" class="text-danger small"></span>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Save changes</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card p-4">
+            <h2 class="h6 text-muted text-uppercase small mb-3">Details</h2>
+            <dl class="mb-0 small">
+                <dt>Email <span class="badge text-bg-light">private</span></dt>
+                <dd>@(Model.SubmitterEmail ?? "—")</dd>
+                <dt>Consent to display</dt>
+                <dd>@(Model.ConsentToDisplay ? "Yes" : "No")</dd>
+                <dt>Submitted</dt>
+                <dd>@Model.CreatedAt.ToString("MMM d, yyyy HH:mm") UTC</dd>
+                <dt>Last updated</dt>
+                <dd>@Model.UpdatedAt.ToString("MMM d, yyyy HH:mm") UTC</dd>
+                @if (Model.PublishedAt is DateTime published)
+                {
+                    <dt>Published</dt>
+                    <dd>@published.ToString("MMM d, yyyy HH:mm") UTC</dd>
+                }
+            </dl>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="deleteModalLabel">Delete testimonial?</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">This permanently deletes the testimonial from @Model.SubmitterName. This cannot be undone.</div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form method="post" action="/dashboard/testimonials/@Model.Id/delete">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

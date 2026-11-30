@@ -1,0 +1,10 @@
+@model TestimonialApp.Models.TestimonialStatus
+@{
+    var (css, icon) = Model switch
+    {
+        TestimonialApp.Models.TestimonialStatus.Published => ("badge-published", "bi-check-circle"),
+        TestimonialApp.Models.TestimonialStatus.Rejected => ("badge-rejected", "bi-x-circle"),
+        _ => ("badge-pending", "bi-hourglass-split")
+    };
+}
+<span class="badge rounded-pill @css"><i class="bi @icon"></i> @Model</span>

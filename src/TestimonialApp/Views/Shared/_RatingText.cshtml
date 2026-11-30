@@ -1,0 +1,9 @@
+@model int?
+@if (Model is int r)
+{
+    <span class="stars" aria-label="Rated @r out of 5">@for (var i = 1; i <= 5; i++) {<span class="@(i <= r ? "" : "off")">★</span>}</span>
+}
+else
+{
+    <span class="text-muted">—</span>
+}
