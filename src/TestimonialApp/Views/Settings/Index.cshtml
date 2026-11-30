@@ -1,0 +1,79 @@
+@model TestimonialApp.ViewModels.SettingsViewModel
+@{
+    ViewData["Title"] = Model.IsNew ? "Create your testimonial page" : "Settings";
+    var color = string.IsNullOrEmpty(Model.BrandColor) ? TestimonialApp.Models.Workspace.DefaultBrandColor : Model.BrandColor;
+}
+
+<h1 class="h3 mb-1">@ViewData["Title"]</h1>
+<p class="text-muted mb-4">
+    @(Model.IsNew
+        ? "Tell us about your business. You can change all of this later."
+        : "Update how your collection page and wall look.")
+</p>
+
+<div class="card p-4" style="max-width: 720px">
+    <form method="post" enctype="multipart/form-data" novalidate>
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label> <span class="text-danger">*</span>
+            <input asp-for="Name" class="form-control" placeholder="Acme Coffee" />
+            <span asp-validation-for="Name" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Slug" class="form-label"></label> <span class="text-danger">*</span>
+            <div class="input-group">
+                <span class="input-group-text text-muted">@Context.Request.Host/collect/</span>
+                <input asp-for="Slug" class="form-control" placeholder="acme-coffee" />
+            </div>
+            <div class="form-text">Used in your public links. Changing it breaks links you already shared.</div>
+            <span asp-validation-for="Slug" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control" rows="3" placeholder="We'd love to hear about your experience!"></textarea>
+            <span asp-validation-for="Description" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="BrandColor" class="form-label"></label>
+            <div class="d-flex gap-2 align-items-center" style="max-width: 260px">
+                <input type="color" class="form-control form-control-color" id="brandPicker" value="@color" aria-label="Pick brand color" />
+                <input asp-for="BrandColor" class="form-control" placeholder="@TestimonialApp.Models.Workspace.DefaultBrandColor" />
+            </div>
+            <div class="form-text">Leave empty to use the default color.</div>
+            <span asp-validation-for="BrandColor" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Logo" class="form-label"></label>
+            @if (!string.IsNullOrEmpty(Model.CurrentLogoPath))
+            {
+                <div class="d-flex align-items-center gap-3 mb-2">
+                    <img src="@Model.CurrentLogoPath" alt="Current logo" style="height:56px;width:56px;object-fit:contain" class="border rounded p-1 bg-white" />
+                    <div class="form-check">
+                        <input asp-for="RemoveLogo" class="form-check-input" />
+                        <label asp-for="RemoveLogo" class="form-check-label"></label>
+                    </div>
+                </div>
+            }
+            <input asp-for="Logo" type="file" class="form-control" accept=".png,.jpg,.jpeg,.webp" />
+            <span asp-validation-for="Logo" class="text-danger small"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">@(Model.IsNew ? "Create page" : "Save settings")</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Keep the color picker and the hex text box in sync.
+        const picker = document.getElementById('brandPicker');
+        const text = document.getElementById('BrandColor');
+        picker.addEventListener('input', () => text.value = picker.value);
+        text.addEventListener('input', () => { if (/^#[0-9a-fA-F]{6}$/.test(text.value)) picker.value = text.value; });
+    </script>
+}

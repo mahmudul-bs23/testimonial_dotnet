@@ -1,0 +1,16 @@
+@model TestimonialApp.ViewModels.PublicWallViewModel
+@{
+    ViewData["Title"] = $"Thank you — {Model.Name}";
+}
+
+<partial name="_PublicHero" model="Model" />
+
+<div class="container public-content pb-4" style="max-width: 680px">
+    <div class="card p-5 text-center">
+        <i class="bi bi-heart-fill fs-1 mb-3" style="color: var(--brand)"></i>
+        <h2 class="h3">Thank you!</h2>
+        <p class="text-muted mb-0">
+            Your testimonial was sent to @Model.Name. It will appear publicly once it has been reviewed.
+        </p>
+    </div>
+</div>

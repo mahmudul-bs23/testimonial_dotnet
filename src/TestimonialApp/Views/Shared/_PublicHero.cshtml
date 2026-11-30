@@ -1,0 +1,12 @@
+@model TestimonialApp.ViewModels.PublicWallViewModel
+<header class="public-hero">
+    @if (!string.IsNullOrEmpty(Model.LogoPath))
+    {
+        <img src="@Model.LogoPath" alt="@Model.Name logo" class="logo mb-3" />
+    }
+    <h1 class="h2 fw-bold mb-2">@Model.Name</h1>
+    @if (!string.IsNullOrEmpty(Model.Description))
+    {
+        <p class="mx-auto mb-0" style="max-width: 640px">@Model.Description</p>
+    }
+</header>

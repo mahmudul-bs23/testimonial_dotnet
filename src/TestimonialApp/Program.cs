@@ -23,11 +23,18 @@ builder.Services.ConfigureApplicationCookie(o => o.LoginPath = "/Identity/Accoun
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<WorkspaceService>();
+builder.Services.AddSingleton<LogoStorage>();
 
 // Basic rate limiting for the public submission form: 5 posts per minute per IP.
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.OnRejected = (ctx, token) =>
+    {
+        ctx.HttpContext.Response.ContentType = "text/plain";
+        return new ValueTask(ctx.HttpContext.Response.WriteAsync(
+            "Too many submissions from your network. Please wait a minute and try again.", token));
+    };
     options.AddPolicy("submissions", http =>
         RateLimitPartition.GetFixedWindowLimiter(
             http.Connection.RemoteIpAddress?.ToString() ?? "unknown",

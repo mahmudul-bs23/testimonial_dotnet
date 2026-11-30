@@ -1,0 +1,74 @@
+@model TestimonialApp.ViewModels.PublicSubmissionViewModel
+@{
+    var info = Model.Page!;
+    ViewData["Title"] = $"Share your experience with {info.Name}";
+    ViewData["Description"] = info.Description ?? $"Leave a testimonial for {info.Name}.";
+}
+
+<partial name="_PublicHero" model="info" />
+
+<div class="container public-content pb-4" style="max-width: 680px">
+    <div class="card p-4 p-md-5">
+        <h2 class="h4 mb-1">Leave a testimonial</h2>
+        <p class="text-muted mb-4">Tell us what you liked. It only takes a minute.</p>
+
+        <form method="post" asp-action="Index" asp-route-slug="@info.Slug" novalidate>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="Text" class="form-label"></label> <span class="text-danger">*</span>
+                <textarea asp-for="Text" class="form-control" rows="5" placeholder="What was your experience like?"></textarea>
+                <span asp-validation-for="Text" class="text-danger small"></span>
+            </div>
+
+            <fieldset class="mb-3">
+                <legend class="form-label fs-6">Rating <span class="text-muted small">(optional)</span></legend>
+                <div class="btn-group" role="group" aria-label="Rating">
+                    @for (var i = 1; i <= 5; i++)
+                    {
+                        <input type="radio" class="btn-check" name="Rating" id="rating@(i)" value="@i" autocomplete="off" checked="@(Model.Rating == i)" />
+                        <label class="btn btn-outline-warning" for="rating@(i)" title="@i star@(i > 1 ? "s" : "")">@i ★</label>
+                    }
+                </div>
+                <span asp-validation-for="Rating" class="text-danger small d-block"></span>
+            </fieldset>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label asp-for="Name" class="form-label"></label> <span class="text-danger">*</span>
+                    <input asp-for="Name" class="form-control" autocomplete="name" />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" autocomplete="email" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Role" class="form-label"></label>
+                    <input asp-for="Role" class="form-control" autocomplete="organization-title" />
+                    <span asp-validation-for="Role" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Company" class="form-label"></label>
+                    <input asp-for="Company" class="form-control" autocomplete="organization" />
+                    <span asp-validation-for="Company" class="text-danger small"></span>
+                </div>
+            </div>
+
+            @* Honeypot — hidden from people, bots tend to fill it. *@
+            <div class="hp-field" aria-hidden="true">
+                <label for="Website">Leave this field empty</label>
+                <input asp-for="Website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="form-check mb-4">
+                <input asp-for="Consent" class="form-check-input" />
+                <label asp-for="Consent" class="form-check-label"></label> <span class="text-danger">*</span>
+                <span asp-validation-for="Consent" class="text-danger small d-block"></span>
+            </div>
+
+            <button type="submit" class="btn btn-brand btn-lg w-100">Submit testimonial</button>
+        </form>
+    </div>
+</div>
