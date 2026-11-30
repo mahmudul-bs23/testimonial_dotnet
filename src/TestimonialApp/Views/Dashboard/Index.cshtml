@@ -1,0 +1,86 @@
+@model TestimonialApp.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h1 class="h3 mb-0">@Model.WorkspaceName</h1>
+        <span class="text-muted small">Your testimonial page overview</span>
+    </div>
+    <a class="btn btn-primary" href="/dashboard/collect"><i class="bi bi-share"></i> Share collection link</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <a href="/dashboard/testimonials" class="card stat-card p-3 text-decoration-none text-body h-100">
+            <span class="text-muted small">Total</span>
+            <span class="stat-value" data-testid="count-total">@Model.Total</span>
+        </a>
+    </div>
+    <div class="col-6 col-lg-3">
+        <a href="/dashboard/testimonials?status=Pending" class="card stat-card p-3 text-decoration-none text-body h-100">
+            <span class="text-muted small"><i class="bi bi-hourglass-split text-warning"></i> Pending</span>
+            <span class="stat-value" data-testid="count-pending">@Model.Pending</span>
+        </a>
+    </div>
+    <div class="col-6 col-lg-3">
+        <a href="/dashboard/testimonials?status=Published" class="card stat-card p-3 text-decoration-none text-body h-100">
+            <span class="text-muted small"><i class="bi bi-check-circle text-success"></i> Published</span>
+            <span class="stat-value" data-testid="count-published">@Model.Published</span>
+        </a>
+    </div>
+    <div class="col-6 col-lg-3">
+        <a href="/dashboard/testimonials?status=Rejected" class="card stat-card p-3 text-decoration-none text-body h-100">
+            <span class="text-muted small"><i class="bi bi-x-circle text-danger"></i> Rejected</span>
+            <span class="stat-value">@Model.Rejected</span>
+        </a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="card h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <strong>Recent submissions</strong>
+                <a href="/dashboard/testimonials" class="small">View all</a>
+            </div>
+            @if (Model.Recent.Count == 0)
+            {
+                <div class="empty-state">
+                    <i class="bi bi-inbox"></i>
+                    <p class="mb-2">No testimonials yet.</p>
+                    <p class="small mb-0">Share your collection link with customers to get the first one.</p>
+                </div>
+            }
+            else
+            {
+                <ul class="list-group list-group-flush">
+                    @foreach (var t in Model.Recent)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-start gap-3">
+                            <div class="min-w-0">
+                                <a href="/dashboard/testimonials/@t.Id" class="fw-semibold text-decoration-none">@t.SubmitterName</a>
+                                <span class="text-muted small ms-1">@t.CreatedAt.ToString("MMM d, yyyy")</span>
+                                <div class="text-muted small text-preview">@t.Text</div>
+                            </div>
+                            <partial name="_StatusBadge" model="t.Status" />
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-header bg-white"><strong>Quick links</strong></div>
+            <div class="list-group list-group-flush">
+                <a class="list-group-item list-group-item-action" href="/dashboard/testimonials"><i class="bi bi-chat-quote me-2"></i>Manage testimonials</a>
+                <a class="list-group-item list-group-item-action" href="@Model.CollectUrl" target="_blank"><i class="bi bi-link-45deg me-2"></i>Collection page <i class="bi bi-box-arrow-up-right small"></i></a>
+                <a class="list-group-item list-group-item-action" href="@Model.WallUrl" target="_blank"><i class="bi bi-grid-3x3-gap me-2"></i>Public wall <i class="bi bi-box-arrow-up-right small"></i></a>
+                <a class="list-group-item list-group-item-action" href="/dashboard/embed"><i class="bi bi-code-slash me-2"></i>Embed code</a>
+                <a class="list-group-item list-group-item-action" href="/dashboard/settings"><i class="bi bi-gear me-2"></i>Settings</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,26 @@
+@* Approve / reject buttons for one testimonial. Model: TestimonialListItemViewModel. ViewData["ReturnUrl"] optional. *@
+@model TestimonialApp.ViewModels.TestimonialListItemViewModel
+@{
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+<div class="d-inline-flex gap-1">
+    @if (Model.Status != TestimonialApp.Models.TestimonialStatus.Published)
+    {
+        <form method="post" action="/dashboard/testimonials/@Model.Id/approve">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="returnUrl" value="@returnUrl" />
+            <button type="submit" class="btn btn-sm btn-outline-success" title="@(Model.ConsentToDisplay ? "Approve and publish" : "No consent — cannot be published")"
+                    disabled="@(!Model.ConsentToDisplay)">
+                <i class="bi bi-check-lg"></i> Approve
+            </button>
+        </form>
+    }
+    @if (Model.Status != TestimonialApp.Models.TestimonialStatus.Rejected)
+    {
+        <form method="post" action="/dashboard/testimonials/@Model.Id/reject">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="returnUrl" value="@returnUrl" />
+            <button type="submit" class="btn btn-sm btn-outline-secondary"><i class="bi bi-x-lg"></i> Reject</button>
+        </form>
+    }
+</div>
