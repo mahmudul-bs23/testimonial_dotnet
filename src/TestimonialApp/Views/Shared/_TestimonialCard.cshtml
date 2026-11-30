@@ -1,0 +1,26 @@
+@model TestimonialApp.ViewModels.PublicTestimonialViewModel
+@* Public testimonial card shared by the wall and the embed. The model has no private fields. *@
+<article class="card wall-card shadow-sm">
+    <div class="card-body">
+        @if (Model.Rating is int rating)
+        {
+            <div class="stars mb-2" role="img" aria-label="Rated @rating out of 5">
+                @for (var i = 1; i <= 5; i++)
+                {
+                    <span class="@(i <= rating ? "" : "off")" aria-hidden="true">★</span>
+                }
+            </div>
+        }
+        <blockquote class="mb-3">@Model.Text</blockquote>
+        <div class="d-flex align-items-center gap-2">
+            <span class="avatar" aria-hidden="true">@(Model.Name.Length > 0 ? char.ToUpperInvariant(Model.Name[0]).ToString() : "?")</span>
+            <div class="lh-sm">
+                <div class="fw-semibold">@Model.Name</div>
+                @if (Model.RoleLine is string roleLine)
+                {
+                    <div class="text-muted small">@roleLine</div>
+                }
+            </div>
+        </div>
+    </div>
+</article>
