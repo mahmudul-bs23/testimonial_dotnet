@@ -13,6 +13,8 @@ public class LogoStorage(IWebHostEnvironment env)
         [".webp"] = [[0x52, 0x49, 0x46, 0x46]] // "RIFF"
     };
 
+    private static readonly HashSet<string?> AllowedContentTypes = ["image/png", "image/jpeg", "image/webp"];
+
     /// <summary>Returns an error message, or null if the file is acceptable.</summary>
     public static string? Validate(IFormFile file)
     {
@@ -23,10 +25,16 @@ public class LogoStorage(IWebHostEnvironment env)
         if (!Signatures.TryGetValue(ext, out var sigs)) return "The logo must be a PNG, JPG or WebP image.";
 
         // Check the real file header, not just the extension / content type.
-        var header = new byte[4];
+        if (!AllowedContentTypes.Contains(file.ContentType?.ToLowerInvariant()))
+            return "The logo must be a PNG, JPG or WebP image.";
+
+        var header = new byte[12];
         using var stream = file.OpenReadStream();
-        var read = stream.Read(header, 0, header.Length);
+        var read = stream.ReadAtLeast(header, header.Length, throwOnEndOfStream: false);
         if (!sigs.Any(sig => read >= sig.Length && header.AsSpan(0, sig.Length).SequenceEqual(sig)))
+            return "The logo file does not look like a valid image.";
+        // WebP = "RIFF" + size + "WEBP" (otherwise it could be any RIFF file, e.g. WAV/AVI)
+        if (ext == ".webp" && (read < 12 || !header.AsSpan(8, 4).SequenceEqual("WEBP"u8)))
             return "The logo file does not look like a valid image.";
 
         return null;

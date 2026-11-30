@@ -60,6 +60,7 @@ else
 }
 
 app.UseHttpsRedirection();
+app.UseStatusCodePagesWithReExecute("/status/{0}"); // friendly 404 etc.
 
 // Only the embed pages may be framed by other sites; everything else is same-origin only.
 app.Use(async (context, next) =>

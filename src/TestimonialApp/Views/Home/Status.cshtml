@@ -1,0 +1,14 @@
+@{
+    var code = ViewData["Code"] as int? ?? 0;
+    ViewData["Title"] = code == 404 ? "Page not found" : "Something went wrong";
+}
+<div class="empty-state">
+    <i class="bi bi-signpost-split"></i>
+    <h1 class="h3 text-body">@ViewData["Title"]</h1>
+    <p>
+        @(code == 404
+            ? "This page doesn't exist, or you don't have access to it."
+            : $"The request could not be completed (error {code}).")
+    </p>
+    <a href="/" class="btn btn-primary">Go home</a>
+</div>

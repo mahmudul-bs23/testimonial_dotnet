@@ -480,3 +480,7 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# User-uploaded logos (keep the folder)
+src/TestimonialApp/wwwroot/uploads/*
+!src/TestimonialApp/wwwroot/uploads/.gitkeep

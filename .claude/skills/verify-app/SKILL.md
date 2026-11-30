@@ -20,7 +20,14 @@ dotnet run --project src/TestimonialApp --launch-profile http
 ```
 Wait until `http://localhost:5181` responds. Migrations apply on startup (SQL Server Express `BS-1025\SQLEXPRESS`, DB `TestimonialDb`).
 
-## 3. Playwright MCP smoke test (only the parts that exist so far)
+## 3a. Scripted journey (fast, repeatable)
+Serve `docs/` as a fake external site, then run the scripted browser journey (uses local Chrome):
+```
+python -m http.server 8080 --directory docs      # background
+cd tests/e2e && npm install && node journey.mjs  # writes docs/screenshots/*.png, prints ✅/❌ per check
+```
+
+## 3b. Playwright MCP exploratory check (only the parts that exist so far)
 Use a fresh unique email like `verify+<timestamp>@example.com`, password `Passw0rd!`.
 1. Register → lands on dashboard / settings.
 2. Settings: create page (name, slug `verify-<timestamp>`, brand color) → success message.

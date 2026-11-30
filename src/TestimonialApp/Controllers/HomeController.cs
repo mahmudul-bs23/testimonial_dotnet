@@ -13,6 +13,13 @@ public class HomeController : Controller
         return View();
     }
 
+    [Route("status/{code:int}")]
+    public IActionResult Status(int code)
+    {
+        ViewData["Code"] = code;
+        return View();
+    }
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
