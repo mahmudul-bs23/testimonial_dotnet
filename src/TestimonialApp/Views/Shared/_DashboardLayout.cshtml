@@ -1,0 +1,58 @@
+@{
+    var nav = ViewData["Nav"] as string;
+    string Active(string key) => nav == key ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Praiseboard</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="bg-body-tertiary">
+    <nav class="navbar bg-white border-bottom d-md-none">
+        <div class="container-fluid">
+            <a class="navbar-brand brand-mark" href="/dashboard"><i class="bi bi-chat-heart-fill"></i> Praiseboard</a>
+            <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open menu">
+                <i class="bi bi-list"></i>
+            </button>
+        </div>
+    </nav>
+    <div class="d-flex">
+        <aside class="offcanvas-md offcanvas-start sidebar bg-white border-end" tabindex="-1" id="sidebar" aria-label="Dashboard navigation">
+            <div class="offcanvas-header d-md-none">
+                <span class="brand-mark fs-5"><i class="bi bi-chat-heart-fill"></i> Praiseboard</span>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close"></button>
+            </div>
+            <div class="d-flex flex-column h-100 p-3">
+                <a class="brand-mark fs-5 mb-4 d-none d-md-block text-decoration-none" href="/dashboard"><i class="bi bi-chat-heart-fill"></i> Praiseboard</a>
+                <ul class="nav nav-pills flex-column gap-1">
+                    <li><a class="nav-link @Active("dashboard")" href="/dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+                    <li><a class="nav-link @Active("testimonials")" href="/dashboard/testimonials"><i class="bi bi-chat-quote"></i> Testimonials</a></li>
+                    <li><a class="nav-link @Active("collect")" href="/dashboard/collect"><i class="bi bi-link-45deg"></i> Collect</a></li>
+                    <li><a class="nav-link @Active("wall")" href="/dashboard/wall" target="_blank"><i class="bi bi-grid-3x3-gap"></i> Wall <i class="bi bi-box-arrow-up-right small"></i></a></li>
+                    <li><a class="nav-link @Active("embed")" href="/dashboard/embed"><i class="bi bi-code-slash"></i> Embed</a></li>
+                    <li><a class="nav-link @Active("settings")" href="/dashboard/settings"><i class="bi bi-gear"></i> Settings</a></li>
+                </ul>
+                <div class="mt-auto pt-4 small">
+                    <div class="text-muted text-truncate mb-2" title="@User.Identity?.Name">@User.Identity?.Name</div>
+                    <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" method="post">
+                        <button type="submit" class="btn btn-outline-secondary btn-sm w-100"><i class="bi bi-box-arrow-left"></i> Logout</button>
+                    </form>
+                </div>
+            </div>
+        </aside>
+        <main class="flex-grow-1 p-3 p-md-4 dashboard-main">
+            <partial name="_StatusMessages" />
+            @RenderBody()
+        </main>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "Collect and show testimonials";
+}
+<section class="text-center py-5">
+    <h1 class="display-5 fw-bold mb-3">Turn happy customers into <span class="brand-mark">social proof</span></h1>
+    <p class="lead text-muted mx-auto mb-4" style="max-width: 620px">
+        Share one link to collect testimonials, approve the best ones, and show them on a public wall
+        or embed them on your own website.
+    </p>
+    <a class="btn btn-primary btn-lg px-4" asp-area="Identity" asp-page="/Account/Register">Create your page</a>
+    <a class="btn btn-outline-secondary btn-lg px-4 ms-2" asp-area="Identity" asp-page="/Account/Login">Log in</a>
+</section>
+
+<section class="row g-3 pb-5">
+    <div class="col-md-4">
+        <div class="card h-100 p-4">
+            <i class="bi bi-link-45deg fs-2 brand-mark"></i>
+            <h2 class="h5 mt-2">1. Share a link</h2>
+            <p class="text-muted mb-0">Customers write a testimonial on your branded page — no account needed.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 p-4">
+            <i class="bi bi-check2-circle fs-2 brand-mark"></i>
+            <h2 class="h5 mt-2">2. Approve</h2>
+            <p class="text-muted mb-0">Review submissions, edit typos, and publish only what has consent.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 p-4">
+            <i class="bi bi-code-slash fs-2 brand-mark"></i>
+            <h2 class="h5 mt-2">3. Show it off</h2>
+            <p class="text-muted mb-0">Use your public wall or copy one iframe snippet into your site.</p>
+        </div>
+    </div>
+</section>
