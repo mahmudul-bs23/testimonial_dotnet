@@ -1,0 +1,20 @@
+@model TestimonialApp.ViewModels.PublicWallViewModel
+@{
+    Layout = "_EmbedLayout";
+}
+
+@if (Model.Testimonials.Count == 0)
+{
+    <div class="empty-state">
+        <p class="mb-0">No testimonials yet.</p>
+    </div>
+}
+else
+{
+    <div class="wall-grid">
+        @foreach (var testimonial in Model.Testimonials)
+        {
+            <partial name="_TestimonialCard" model="testimonial" />
+        }
+    </div>
+}

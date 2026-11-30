@@ -1,0 +1,35 @@
+@model TestimonialApp.ViewModels.PublicWallViewModel
+@{
+    var canonicalUrl = $"{Context.Request.Scheme}://{Context.Request.Host}/wall/{Model.Slug}";
+}
+@section Head {
+    <link rel="canonical" href="@canonicalUrl" />
+}
+
+<partial name="_PublicHero" model="Model" />
+
+<div class="container public-content pb-4">
+    <div class="text-center mb-4">
+        <a class="btn btn-light shadow-sm" href="/collect/@Model.Slug">
+            <i class="bi bi-pencil-square"></i> Leave a testimonial
+        </a>
+    </div>
+
+    @if (Model.Testimonials.Count == 0)
+    {
+        <div class="card empty-state">
+            <i class="bi bi-chat-heart" aria-hidden="true"></i>
+            <p class="mb-1 fw-semibold">No testimonials yet.</p>
+            <p class="mb-0">Be the first to share your experience with @Model.Name!</p>
+        </div>
+    }
+    else
+    {
+        <div class="wall-grid">
+            @foreach (var testimonial in Model.Testimonials)
+            {
+                <partial name="_TestimonialCard" model="testimonial" />
+            }
+        </div>
+    }
+</div>

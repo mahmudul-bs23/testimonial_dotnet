@@ -1,0 +1,31 @@
+@model TestimonialApp.ViewModels.EmbedCodeViewModel
+@{
+    Layout = "_DashboardLayout";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">Embed</h1>
+    <a class="btn btn-outline-secondary btn-sm" href="@Model.WallUrl" target="_blank" rel="noopener">
+        <i class="bi bi-box-arrow-up-right"></i> View public wall
+    </a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="h5">Add your testimonial wall to any website</h2>
+        <p class="text-muted">Copy this code and paste it into your site's HTML where the testimonials should appear.
+            Only published testimonials with consent are shown.</p>
+        <label for="embedCode" class="form-label visually-hidden">Embed code</label>
+        <textarea id="embedCode" class="form-control code-box mb-3" rows="9" readonly>@Model.Snippet</textarea>
+        <button type="button" class="btn btn-primary" data-copy-target="#embedCode">
+            <i class="bi bi-clipboard"></i> Copy code
+        </button>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <h2 class="h5">Preview</h2>
+        <iframe src="@Model.EmbedUrl" width="100%" height="500" frameborder="0" loading="lazy" title="Testimonials preview" class="border rounded"></iframe>
+    </div>
+</div>
